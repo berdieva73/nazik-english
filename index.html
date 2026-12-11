@@ -105,9 +105,18 @@ h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.15}
 .chat-input button{width:46px;height:46px;flex:none;border:none;border-radius:12px;background:#D4B26A;color:#0E1626;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .chat-toggle{width:64px;height:64px;border-radius:50%;border:none;background:#D4B26A;color:#0E1626;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(0,0,0,.4)}
 @media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.light,.pricing{padding:72px 20px}.hero{padding-top:32px}.quote{font-size:24px}.form{padding:28px}}
+.ticker{background:#D4B26A;color:#0E1626;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600;position:relative}
+.ticker-track{display:inline-flex;animation:tick 60s linear infinite;padding:10px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 28px}
+.ticker-item svg{flex:none}
+.ticker-sep{opacity:.5}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 </style>
 </head>
 <body>
+<div class="ticker" role="region" aria-label="Weather"><div class="ticker-track" id="ticker-track"></div></div>
 <header class="wrap header">
   <a href="#top" class="logo">
     <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="17" stroke="#D4B26A" stroke-width="1.5"/><path d="M12 25V11l12 14V11" stroke="#D4B26A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -446,6 +455,49 @@ const I18N = {
     window.open('https://wa.me/996556929223?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
   render();
+})();
+</script>
+<script>
+(function () {
+  var W = {
+    ky: { city: 'Бишкек', now: 'азыр', feels: 'сезилиши', wind: 'шамал', ms: 'м/с', hum: 'нымдуулук', today: 'Бүгүн', tomorrow: 'Эртең', after: 'Бүрсүгүнү', loading: 'Бишкектин аба ырайы жүктөлүүдө…', fail: 'Аба ырайы азыр жеткиликсиз',
+      c: { 0: 'ачык асман', 1: 'негизинен ачык', 2: 'бир аз булуттуу', 3: 'булуттуу', 45: 'туман', 48: 'туман', 51: 'майда жамгыр', 53: 'майда жамгыр', 55: 'майда жамгыр', 61: 'жамгыр', 63: 'жамгыр', 65: 'нөшөрлөгөн жамгыр', 66: 'муздак жамгыр', 67: 'муздак жамгыр', 71: 'кар', 73: 'кар', 75: 'катуу кар', 77: 'кар', 80: 'нөшөр', 81: 'нөшөр', 82: 'катуу нөшөр', 85: 'кар жаайт', 86: 'катуу кар', 95: 'чагылгандуу жаан', 96: 'мөндүр', 99: 'мөндүр' } },
+    ru: { city: 'Бишкек', now: 'сейчас', feels: 'ощущается как', wind: 'ветер', ms: 'м/с', hum: 'влажность', today: 'Сегодня', tomorrow: 'Завтра', after: 'Послезавтра', loading: 'Загружаем погоду в Бишкеке…', fail: 'Погода сейчас недоступна',
+      c: { 0: 'ясно', 1: 'преимущественно ясно', 2: 'переменная облачность', 3: 'пасмурно', 45: 'туман', 48: 'туман', 51: 'морось', 53: 'морось', 55: 'морось', 61: 'дождь', 63: 'дождь', 65: 'ливень', 66: 'ледяной дождь', 67: 'ледяной дождь', 71: 'снег', 73: 'снег', 75: 'сильный снег', 77: 'снег', 80: 'ливень', 81: 'ливень', 82: 'сильный ливень', 85: 'снегопад', 86: 'сильный снегопад', 95: 'гроза', 96: 'гроза с градом', 99: 'гроза с градом' } },
+    en: { city: 'Bishkek', now: 'now', feels: 'feels like', wind: 'wind', ms: 'm/s', hum: 'humidity', today: 'Today', tomorrow: 'Tomorrow', after: 'Day after', loading: 'Loading Bishkek weather…', fail: 'Weather is unavailable right now',
+      c: { 0: 'clear sky', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast', 45: 'fog', 48: 'fog', 51: 'drizzle', 53: 'drizzle', 55: 'drizzle', 61: 'rain', 63: 'rain', 65: 'heavy rain', 66: 'freezing rain', 67: 'freezing rain', 71: 'snow', 73: 'snow', 75: 'heavy snow', 77: 'snow', 80: 'showers', 81: 'showers', 82: 'heavy showers', 85: 'snow showers', 86: 'heavy snow showers', 95: 'thunderstorm', 96: 'thunderstorm with hail', 99: 'thunderstorm with hail' } }
+  };
+  var URL = 'https://api.open-meteo.com/v1/forecast?latitude=42.8746&longitude=74.5698&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&wind_speed_unit=ms&timezone=Asia%2FBishkek&forecast_days=3';
+  var data = null, failed = false;
+  function icon(code) {
+    var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    var cloud = '<path d="M17.5 19H8a5 5 0 110-10 6 6 0 0111.3 2.5A3.8 3.8 0 0117.5 19z"/>';
+    var rain = cloud + '<path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2"/>';
+    var snow = cloud + '<path d="M9 22h.01M13 22h.01M17 22h.01"/>';
+    var p = code <= 1 ? sun : code <= 48 ? cloud : (code >= 71 && code <= 77) || code === 85 || code === 86 ? snow : rain;
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+  function t(v) { var r = Math.round(v); return (r > 0 ? '+' : '') + r + '°C'; }
+  function lang() { var l = document.documentElement.lang; return W[l] ? l : 'ky'; }
+  function render() {
+    var L = W[lang()], items;
+    if (!data) { items = ['<span class="ticker-item">' + (failed ? L.fail : L.loading) + '</span>']; }
+    else {
+      var c = data.current, d = data.daily, names = [L.today, L.tomorrow, L.after];
+      items = ['<span class="ticker-item">' + icon(c.weather_code) + '<span>' + L.city + ', ' + L.now + ': <b>' + t(c.temperature_2m) + '</b>, ' + (L.c[c.weather_code] || '') + ' · ' + L.feels + ' ' + t(c.apparent_temperature) + ' · ' + L.wind + ' ' + Math.round(c.wind_speed_10m) + ' ' + L.ms + ' · ' + L.hum + ' ' + c.relative_humidity_2m + '%</span></span>'];
+      for (var i = 0; i < 3; i++) items.push('<span class="ticker-sep">•</span><span class="ticker-item">' + icon(d.weather_code[i]) + '<span>' + names[i] + ': ' + t(d.temperature_2m_min[i]) + ' … ' + t(d.temperature_2m_max[i]) + ', ' + (L.c[d.weather_code[i]] || '') + '</span></span>');
+      items.push('<span class="ticker-sep">•</span>');
+    }
+    var once = items.join('');
+    document.getElementById('ticker-track').innerHTML = once + once;
+  }
+  function load() {
+    fetch(URL).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { data = j; failed = false; render(); })
+      .catch(function () { if (!data) { failed = true; render(); } });
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  render(); load(); setInterval(load, 15 * 60 * 1000);
 })();
 </script>
 </body>
