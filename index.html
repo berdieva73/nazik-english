@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Назик — англис мугалими</title>
+<meta name="description" content="Премиум класстагы онлайн англис тили мектеби. Online English school · Онлайн-школа английского языка.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='18' fill='%230E1626'/%3E%3Cpath d='M12 25V11l12 14V11' stroke='%23D4B26A' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0E1626;color:#F3EEE3;font-family:Manrope,system-ui,sans-serif}
+a{color:#D4B26A}a:hover{color:#E8CF94}
+input,select,button{font:inherit}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+em{color:#D4B26A}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.wrap-inner{max-width:1240px;margin:0 auto}
+.header{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#F3EEE3;font-family:'Playfair Display',serif;font-size:22px}
+.nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15px}
+.nav a{color:#C9C3B6;text-decoration:none}.nav a:hover{color:#F3EEE3}
+.header-right{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.langs{display:flex;padding:4px;border:1px solid #2A3448;border-radius:999px;gap:2px}
+.lang{min-width:48px;height:36px;padding:0 12px;border:none;border-radius:999px;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.06em;background:transparent;color:#C9C3B6}
+.lang.on{background:#D4B26A;color:#0E1626}
+.btn-outline{padding:12px 22px;border:1px solid #D4B26A;border-radius:999px;color:#D4B26A;text-decoration:none;font-weight:600;font-size:15px}
+.hero{padding-top:72px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hero-text{flex:1 1 520px;min-width:0}
+.eyebrow{margin:0 0 16px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#D4B26A;font-weight:600}
+.eyebrow.dark{color:#8A6A24;font-weight:700}
+h1{margin:0;font-size:clamp(40px,6vw,80px);line-height:1.05;letter-spacing:-.01em}
+h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.15}
+.lead{margin:24px 0 0;font-size:18px;line-height:1.65;color:#C9C3B6;max-width:560px}
+.ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px}
+.btn-gold{padding:18px 32px;background:#D4B26A;color:#0E1626;border-radius:999px;text-decoration:none;font-weight:700}
+.btn-gold:hover{background:#E8CF94;color:#0E1626}
+.btn-ghost{padding:18px 32px;border:1px solid #3A4458;color:#F3EEE3;border-radius:999px;text-decoration:none;font-weight:600}
+.hero-card{flex:1 1 420px;min-width:0;border:1px solid #2A3448;border-radius:28px;padding:36px;background:#141E31}
+.quote{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:30px;line-height:1.3}
+.cite{margin:16px 0 0;color:#8E97A8;font-size:14px}
+.stats{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats div{padding:18px 12px;border-radius:16px;background:#0E1626;text-align:center}
+.stats b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:28px;color:#D4B26A}
+.stats span{display:block;margin-top:6px;font-size:13px;color:#8E97A8}
+.light{background:#F6F2EA;color:#0E1626;padding:104px 32px}
+.light h2{max-width:720px}
+.grid-4{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.prog{background:#fff;border:1px solid #E6DFD0;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.ico{width:48px;height:48px;border-radius:14px;background:#0E1626;display:flex;align-items:center;justify-content:center}
+.prog h3{margin:8px 0 0;font-weight:600;font-size:24px}
+.prog p{margin:0;font-size:15px;line-height:1.6;color:#4A5163}
+.prog .tag{margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:#8A6A24;letter-spacing:.06em}
+.method{padding-top:104px;padding-bottom:104px;display:flex;flex-wrap:wrap;gap:64px}
+.method-text{flex:1 1 360px;min-width:0}
+.features{flex:1 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feat{border-top:1px solid #3A4458;padding:24px 0 8px}
+.feat .num{font-family:'Playfair Display',serif;font-size:18px;color:#D4B26A}
+.feat h3{margin:10px 0 0;font-family:Manrope,sans-serif;font-size:19px;font-weight:600}
+.feat p{margin:10px 0 0;font-size:15px;line-height:1.6;color:#A9B0BE}
+.pricing{background:#141E31;padding:104px 32px}
+.center{text-align:center}
+.grid-3{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.plan{border-radius:28px;padding:40px 32px;display:flex;flex-direction:column;gap:20px;background:#0E1626;color:#F3EEE3;border:1px solid #2A3448}
+.plan.gold{background:#D4B26A;color:#0E1626;border-color:#D4B26A}
+.plan-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan h3{margin:0;font-weight:600;font-size:26px}
+.badge{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#0E1626;color:#D4B26A}
+.price{font-family:'Playfair Display',serif;font-size:38px}
+.price span{font-family:Manrope,sans-serif;font-size:15px;opacity:.75}
+.desc{margin:0;font-size:15px;line-height:1.6;opacity:.85}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}.plan li svg{flex:none;margin-top:2px}
+.plan-btn{margin-top:auto;text-align:center;padding:16px;border-radius:999px;text-decoration:none;font-weight:700;color:#D4B26A;border:1px solid #3A4458}
+.plan.gold .plan-btn{background:#0E1626;color:#D4B26A;border-color:#0E1626}
+.contact{padding-top:104px;padding-bottom:104px;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start}
+.contact-text{flex:1 1 400px;min-width:0}
+.contacts{margin-top:36px;display:flex;flex-direction:column;gap:14px;font-size:16px;color:#C9C3B6}
+.contacts a{text-decoration:none}
+.teacher{font-family:'Playfair Display',serif;font-size:22px;color:#F3EEE3}
+.form{flex:1 1 440px;min-width:0;background:#F6F2EA;color:#0E1626;border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:18px}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.form input,.form select{padding:14px 16px;border:1px solid #D8D0BF;border-radius:12px;background:#fff;font-size:16px;color:#0E1626}
+.form button{margin-top:8px;padding:18px;border:none;border-radius:999px;background:#0E1626;color:#D4B26A;font-weight:700;font-size:16px;cursor:pointer}
+.footer{border-top:1px solid #232D41;padding:32px;text-align:center;font-size:14px;color:#8E97A8}
+.chat-wrap{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.chat{width:360px;max-width:calc(100vw - 48px);height:540px;max-height:calc(100vh - 120px);background:#141E31;border:1px solid #2A3448;border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.chat[hidden]{display:none}
+.chat-head{padding:16px 18px;background:#0E1626;border-bottom:1px solid #2A3448;display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#D4B26A;color:#0E1626;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:600;flex:none}
+.chat-title{flex:1;min-width:0;font-size:15px;font-weight:700}
+.chat-title small{display:block;font-size:12px;font-weight:400;color:#A9B0BE}
+.icon-btn{width:44px;height:44px;border:none;background:transparent;color:#A9B0BE;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex}.row.me{justify-content:flex-end}
+.bubble{max-width:82%;padding:11px 14px;font-size:14px;line-height:1.5;white-space:pre-line;background:#22304A;border-radius:16px 16px 16px 4px}
+.row.me .bubble{background:#D4B26A;color:#0E1626;border-radius:16px 16px 4px 16px}
+.chat-quick{padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:8px}
+.chat-quick button{padding:8px 12px;border:1px solid #3A4458;border-radius:999px;background:transparent;color:#E8CF94;font-size:13px;cursor:pointer}
+.chat-input{padding:14px;display:flex;gap:8px}
+.chat-input input{flex:1;min-width:0;padding:12px 14px;border:1px solid #3A4458;border-radius:12px;background:#0E1626;color:#F3EEE3;font-size:14px}
+.chat-input button{width:46px;height:46px;flex:none;border:none;border-radius:12px;background:#D4B26A;color:#0E1626;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-toggle{width:64px;height:64px;border-radius:50%;border:none;background:#D4B26A;color:#0E1626;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.light,.pricing{padding:72px 20px}.hero{padding-top:32px}.quote{font-size:24px}.form{padding:28px}}
+</style>
+</head>
+<body>
+<header class="wrap header">
+  <a href="#top" class="logo">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="17" stroke="#D4B26A" stroke-width="1.5"/><path d="M12 25V11l12 14V11" stroke="#D4B26A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span data-t="brand"></span>
+  </a>
+  <nav class="nav">
+    <a href="#programs" data-t="navPrograms"></a>
+    <a href="#method" data-t="navMethod"></a>
+    <a href="#pricing" data-t="navPricing"></a>
+    <a href="#contact" data-t="navContact"></a>
+  </nav>
+  <div class="header-right">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" class="lang" data-lang="ky">КЫР</button>
+      <button type="button" class="lang" data-lang="ru">РУС</button>
+      <button type="button" class="lang" data-lang="en">ENG</button>
+    </div>
+    <a href="#contact" class="btn-outline" data-t="freeLesson"></a>
+  </div>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+  <div class="hero-text">
+    <p class="eyebrow" data-t="eyebrow"></p>
+    <h1><span data-t="h1a"></span> <em data-t="h1em"></em> <span data-t="h1b"></span></h1>
+    <p class="lead" data-t="heroText"></p>
+    <div class="ctas">
+      <a href="#contact" class="btn-gold" data-t="ctaLevel"></a>
+      <a href="#programs" class="btn-ghost" data-t="ctaPrograms"></a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <p class="quote">“The limits of my language mean the limits of my world.”</p>
+    <p class="cite">— Ludwig Wittgenstein</p>
+    <div class="stats">
+      <div><b>A1–C1</b><span data-t="stat1"></span></div>
+      <div><b>4–6</b><span data-t="stat2"></span></div>
+      <div><b>1:1</b><span data-t="stat3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="light">
+  <div class="wrap-inner">
+    <p class="eyebrow dark" data-t="navPrograms"></p>
+    <h2 data-t="progTitle"></h2>
+    <div id="programs-list" class="grid-4"></div>
+  </div>
+</section>
+
+<section id="method" class="wrap method">
+  <div class="method-text">
+    <p class="eyebrow" data-t="whyEyebrow"></p>
+    <h2 data-t="whyTitle"></h2>
+    <p class="lead" data-t="whyText"></p>
+  </div>
+  <div id="features-list" class="features"></div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap-inner">
+    <div class="center">
+      <p class="eyebrow" data-t="navPricing"></p>
+      <h2 data-t="priceTitle"></h2>
+    </div>
+    <div id="plans-list" class="grid-3"></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <div class="contact-text">
+    <h2><span data-t="freeA"></span> <em data-t="freeEm"></em></h2>
+    <p class="lead" data-t="contactText"></p>
+    <div class="contacts">
+      <div class="teacher" data-t="teacher"></div>
+      <div><span data-t="phone"></span>: <a href="tel:+996556929223">+996 556 929 223</a></div>
+      <div data-t="format"></div>
+      <div>Instagram: <a href="https://instagram.com/nazi_k1979" target="_blank" rel="noopener">@nazi_k1979</a></div>
+    </div>
+  </div>
+  <form id="lead-form" class="form">
+    <label><span data-t="fName"></span><input name="name" type="text" data-ph="fNamePh" required></label>
+    <label><span data-t="phone"></span><input name="phone" type="tel" placeholder="+996 ___ ___ ___" required></label>
+    <label><span data-t="fProgram"></span><select name="program" id="program-select"></select></label>
+    <button type="submit" data-t="fSend"></button>
+  </form>
+</section>
+</main>
+
+<footer class="footer" data-t="footer"></footer>
+
+<div class="chat-wrap">
+  <div id="chat" class="chat" role="dialog" hidden>
+    <div class="chat-head">
+      <div class="avatar">N</div>
+      <div class="chat-title"><div data-t="botName"></div><small data-t="botStatus"></small></div>
+      <button type="button" id="chat-close" class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="chat-msgs" class="chat-msgs" aria-live="polite"></div>
+    <div id="chat-quick" class="chat-quick"></div>
+    <div class="chat-input">
+      <input id="chat-input" type="text" data-ph="chatPh">
+      <button type="button" id="chat-send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <button type="button" id="chat-toggle" class="chat-toggle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></button>
+</div>
+
+<script>
+const I18N = {
+  ky: {
+    brand: 'Назик — англис мугалими', navPrograms: 'Программалар', navMethod: 'Методика', navPricing: 'Баалар', navContact: 'Байланыш', freeLesson: 'Акысыз сабак',
+    eyebrow: 'Премиум класстагы онлайн англис тили мектеби', h1a: 'Англис тилин', h1em: 'эркин', h1b: 'сүйлөөгө үйрөнүңүз',
+    heroText: 'Жеке мамиле, тажрыйбалуу мугалимдер жана сиздин максатыңызга ылайыкталган программа. Кичи топтор же жекече сабактар — толугу менен онлайн, каалаган жерден.',
+    ctaLevel: 'Деңгээлимди аныктоо', ctaPrograms: 'Программаларды көрүү', stat1: 'бардык деңгээл', stat2: 'окуучу топто', stat3: 'жекече формат',
+    progTitle: 'Ар бир максат үчүн өзүнчө жол',
+    programs: [
+      ['General English', 'Нөлдөн эркин сүйлөөгө чейин: сөз байлыгы, грамматика жана күнүмдүк баарлашуу.', 'A1 — C1'],
+      ['IELTS / TOEFL', 'Эл аралык экзамендерге максаттуу даярдык, сынак тесттер жана жеке стратегия.', 'B1 — C1'],
+      ['Business English', 'Сүйлөшүүлөр, презентациялар, иш катташуу жана кесиптик лексика.', 'B1 ЖАНА ЖОГОРУ'],
+      ['Балдар үчүн', 'Оюн, ыр жана долбоорлор аркылуу кызыктуу сабактар 7–14 жаштагы балдарга.', '7 — 14 ЖАШ']
+    ],
+    whyEyebrow: 'Эмне үчүн биз', whyTitle: 'Окутуу — искусство, натыйжа — кепилдик',
+    whyText: 'Биз грамматиканы жаттатпайбыз — тилди жашатабыз. Ар бир сабак сүйлөшүүгө, угууга жана чыныгы жашоодогу кырдаалдарга негизделген.',
+    features: [
+      ['Кичи топтор', 'Топто 6 окуучудан ашпайт — ар бириңизге көңүл бурулат.'],
+      ['Сертификатталган мугалимдер', 'CELTA, DELTA же IELTS 8+ сертификаты бар адистер.'],
+      ['Жеке окуу планы', 'Деңгээлиңизди аныктап, максатыңызга жараша программа түзөбүз.'],
+      ['Speaking Club', 'Жумасына бир жолу эркин сүйлөшүү клубу — акысыз.']
+    ],
+    priceTitle: 'Өзүңүзгө ылайык форматты тандаңыз', popular: 'Эң популярдуу', perMonth: 'сом / ай', subscribe: 'Жазылуу',
+    plans: [
+      ['Топтук', '4–6 кишилик кичи топто окуу.', ['Жумасына 3 сабак', 'Окуу материалдары', 'Speaking Club', 'Айлык тест']],
+      ['Жекече', 'Мугалим менен бирге-бир, ыңгайлуу убакытта.', ['Жеке график', 'Жеке окуу планы', 'Толугу менен онлайн', 'Үй тапшырмасын текшерүү']],
+      ['Интенсив', 'Экзаменге же сапарга тез даярдык.', ['Жумасына 5 сабак', 'Сынак экзамендер', 'Жеке кеңешчи', 'Прогресс отчету']]
+    ],
+    freeA: 'Биринчи сабак —', freeEm: 'акысыз', contactText: 'Арыз калтырыңыз — биз сиз менен байланышып, деңгээлиңизди аныктайбыз жана ылайыктуу программаны сунуштайбыз.',
+    teacher: 'Колдошова Назик', phone: 'Телефон', format: 'Формат: онлайн сабактар',
+    fName: 'Атыңыз', fNamePh: 'Мисалы, Айгерим', fProgram: 'Программа', fSend: 'Арыз жөнөтүү',
+    footer: '© 2026 «Назик — англис мугалими» онлайн мектеби. Бардык укуктар корголгон.',
+    botName: 'Назиктин жардамчысы', botStatus: 'Дароо жооп берет', chatOpen: 'Чатты ачуу', chatClose: 'Чатты жабуу', chatPh: 'Суроо жазыңыз…', chatSend: 'Жөнөтүү',
+    quick: { prices: 'Баалар', programs: 'Программалар', level: 'Деңгээлди аныктоо', schedule: 'Сабак убактысы', contact: 'Байланыш' },
+    bot: {
+      welcome: 'Саламатсызбы! Мен Назиктин онлайн мектебинин жардамчысымын. Сизди эмне кызыктырат?',
+      prices: 'Топтук, жекече жана интенсив тарифтери бар. Окутуу баасы — айына 1000 сом. Кошумча суроолор болсо: +996 556 929 223.',
+      programs: 'Программалар:\n• General English (A1–C1)\n• IELTS / TOEFL даярдыгы\n• Business English\n• 7–14 жаштагы балдар үчүн\nБаары онлайн өтөт.',
+      level: 'Биринчи сабак акысыз — анда деңгээлиңизди аныктайбыз. Сайттагы формадан арыз калтырыңыз же чалыңыз: +996 556 929 223.',
+      schedule: 'Сабактар онлайн өтөт — каалаган жерден катыша аласыз. Убактысын өзүңүзгө ыңгайлуу кылып тандайсыз.',
+      contact: 'Колдошова Назик\nТелефон: +996 556 929 223\nInstagram: @nazi_k1979',
+      hello: 'Саламатсызбы! Төмөнкү баскычтардан тандаңыз же сурооңузду жазыңыз.',
+      thanks: 'Рахмат! Сизди сабакта күтүп калабыз.',
+      other: 'Бул суроого Назик өзү жооп берет. Жазыңыз: +996 556 929 223 же Instagram @nazi_k1979.'
+    }
+  },
+  ru: {
+    brand: 'Назик — учитель английского', navPrograms: 'Программы', navMethod: 'Методика', navPricing: 'Цены', navContact: 'Контакты', freeLesson: 'Бесплатный урок',
+    eyebrow: 'Онлайн-школа английского языка премиум-класса', h1a: 'Научитесь', h1em: 'свободно', h1b: 'говорить по-английски',
+    heroText: 'Индивидуальный подход, опытные преподаватели и программа под вашу цель. Мини-группы или индивидуальные занятия — полностью онлайн, из любой точки мира.',
+    ctaLevel: 'Определить мой уровень', ctaPrograms: 'Смотреть программы', stat1: 'все уровни', stat2: 'учеников в группе', stat3: 'индивидуально',
+    progTitle: 'Свой путь для каждой цели',
+    programs: [
+      ['General English', 'От нуля до свободной речи: словарный запас, грамматика и повседневное общение.', 'A1 — C1'],
+      ['IELTS / TOEFL', 'Целевая подготовка к международным экзаменам, пробные тесты и личная стратегия.', 'B1 — C1'],
+      ['Business English', 'Переговоры, презентации, деловая переписка и профессиональная лексика.', 'ОТ B1'],
+      ['Для детей', 'Увлекательные уроки через игры, песни и проекты для детей 7–14 лет.', '7 — 14 ЛЕТ']
+    ],
+    whyEyebrow: 'Почему мы', whyTitle: 'Обучение — искусство, результат — гарантия',
+    whyText: 'Мы не заставляем зубрить грамматику — мы оживляем язык. Каждый урок построен на разговоре, аудировании и реальных жизненных ситуациях.',
+    features: [
+      ['Мини-группы', 'Не более 6 учеников в группе — внимание каждому.'],
+      ['Сертифицированные преподаватели', 'Специалисты с сертификатами CELTA, DELTA или IELTS 8+.'],
+      ['Личный учебный план', 'Определяем ваш уровень и составляем программу под вашу цель.'],
+      ['Speaking Club', 'Разговорный клуб раз в неделю — бесплатно.']
+    ],
+    priceTitle: 'Выберите подходящий формат', popular: 'Самый популярный', perMonth: 'сом / мес', subscribe: 'Записаться',
+    plans: [
+      ['Групповой', 'Обучение в мини-группе из 4–6 человек.', ['3 урока в неделю', 'Учебные материалы', 'Speaking Club', 'Ежемесячный тест']],
+      ['Индивидуальный', 'Один на один с преподавателем, в удобное время.', ['Личный график', 'Личный учебный план', 'Полностью онлайн', 'Проверка домашних заданий']],
+      ['Интенсив', 'Быстрая подготовка к экзамену или поездке.', ['5 уроков в неделю', 'Пробные экзамены', 'Личный куратор', 'Отчёт о прогрессе']]
+    ],
+    freeA: 'Первый урок —', freeEm: 'бесплатно', contactText: 'Оставьте заявку — мы свяжемся с вами, определим ваш уровень и подберём подходящую программу.',
+    teacher: 'Колдошова Назик', phone: 'Телефон', format: 'Формат: онлайн-занятия',
+    fName: 'Ваше имя', fNamePh: 'Например, Айгерим', fProgram: 'Программа', fSend: 'Отправить заявку',
+    footer: '© 2026 Онлайн-школа «Назик — учитель английского». Все права защищены.',
+    botName: 'Помощник Назик', botStatus: 'Отвечает сразу', chatOpen: 'Открыть чат', chatClose: 'Закрыть чат', chatPh: 'Напишите вопрос…', chatSend: 'Отправить',
+    quick: { prices: 'Цены', programs: 'Программы', level: 'Определить уровень', schedule: 'Время занятий', contact: 'Контакты' },
+    bot: {
+      welcome: 'Здравствуйте! Я помощник онлайн-школы Назик. Что вас интересует?',
+      prices: 'Есть групповой, индивидуальный и интенсивный тарифы. Стоимость обучения — 1000 сом в месяц. Остались вопросы: +996 556 929 223.',
+      programs: 'Программы:\n• General English (A1–C1)\n• Подготовка к IELTS / TOEFL\n• Business English\n• Для детей 7–14 лет\nВсё проходит онлайн.',
+      level: 'Первый урок бесплатный — на нём мы определим ваш уровень. Оставьте заявку через форму на сайте или позвоните: +996 556 929 223.',
+      schedule: 'Занятия проходят онлайн — можно учиться из любой точки. Время вы выбираете сами.',
+      contact: 'Колдошова Назик\nТелефон: +996 556 929 223\nInstagram: @nazi_k1979',
+      hello: 'Здравствуйте! Выберите кнопку ниже или напишите свой вопрос.',
+      thanks: 'Спасибо! Ждём вас на уроке.',
+      other: 'На этот вопрос Назик ответит лично. Пишите: +996 556 929 223 или Instagram @nazi_k1979.'
+    }
+  },
+  en: {
+    brand: 'Nazik — English Teacher', navPrograms: 'Programs', navMethod: 'Method', navPricing: 'Pricing', navContact: 'Contact', freeLesson: 'Free lesson',
+    eyebrow: 'Premium online English school', h1a: 'Learn to speak English', h1em: 'fluently', h1b: '',
+    heroText: 'A personal approach, experienced teachers and a program built around your goal. Small groups or one-to-one lessons — fully online, from anywhere.',
+    ctaLevel: 'Find my level', ctaPrograms: 'View programs', stat1: 'all levels', stat2: 'students per group', stat3: 'one-to-one',
+    progTitle: 'A path for every goal',
+    programs: [
+      ['General English', 'From zero to fluent: vocabulary, grammar and everyday conversation.', 'A1 — C1'],
+      ['IELTS / TOEFL', 'Focused preparation for international exams, mock tests and a personal strategy.', 'B1 — C1'],
+      ['Business English', 'Negotiations, presentations, business writing and professional vocabulary.', 'B1 AND ABOVE'],
+      ['For kids', 'Engaging lessons through games, songs and projects for children aged 7–14.', 'AGES 7 — 14']
+    ],
+    whyEyebrow: 'Why us', whyTitle: 'Teaching is an art, results are a promise',
+    whyText: 'We don’t make you memorise grammar — we bring the language to life. Every lesson is built on speaking, listening and real-life situations.',
+    features: [
+      ['Small groups', 'No more than 6 students per group — attention for everyone.'],
+      ['Certified teachers', 'Specialists holding CELTA, DELTA or IELTS 8+ certificates.'],
+      ['Personal study plan', 'We assess your level and build a program around your goal.'],
+      ['Speaking Club', 'A weekly conversation club — free of charge.']
+    ],
+    priceTitle: 'Choose the format that suits you', popular: 'Most popular', perMonth: 'som / month', subscribe: 'Sign up',
+    plans: [
+      ['Group', 'Study in a small group of 4–6 people.', ['3 lessons a week', 'Study materials', 'Speaking Club', 'Monthly test']],
+      ['Private', 'One-to-one with your teacher, at a time that suits you.', ['Personal schedule', 'Personal study plan', 'Fully online', 'Homework review']],
+      ['Intensive', 'Fast-track preparation for an exam or a trip.', ['5 lessons a week', 'Mock exams', 'Personal mentor', 'Progress report']]
+    ],
+    freeA: 'Your first lesson is', freeEm: 'free', contactText: 'Leave a request — we’ll get in touch, assess your level and recommend the right program.',
+    teacher: 'Nazik Koldoshova', phone: 'Phone', format: 'Format: online lessons',
+    fName: 'Your name', fNamePh: 'e.g. Aigerim', fProgram: 'Program', fSend: 'Send request',
+    footer: '© 2026 “Nazik — English Teacher” online school. All rights reserved.',
+    botName: 'Nazik’s assistant', botStatus: 'Replies instantly', chatOpen: 'Open chat', chatClose: 'Close chat', chatPh: 'Type your question…', chatSend: 'Send',
+    quick: { prices: 'Pricing', programs: 'Programs', level: 'Find my level', schedule: 'Lesson times', contact: 'Contact' },
+    bot: {
+      welcome: 'Hello! I’m the assistant of Nazik’s online school. What would you like to know?',
+      prices: 'We offer group, private and intensive plans. Tuition is 1000 som per month. Any questions: +996 556 929 223.',
+      programs: 'Programs:\n• General English (A1–C1)\n• IELTS / TOEFL preparation\n• Business English\n• Kids aged 7–14\nAll lessons are online.',
+      level: 'Your first lesson is free — we’ll assess your level there. Leave a request via the form on the site or call: +996 556 929 223.',
+      schedule: 'Lessons are online — join from anywhere. You choose a time that suits you.',
+      contact: 'Nazik Koldoshova\nPhone: +996 556 929 223\nInstagram: @nazi_k1979',
+      hello: 'Hello! Pick a button below or type your question.',
+      thanks: 'Thank you! See you in class.',
+      other: 'Nazik will answer this one personally. Message: +996 556 929 223 or Instagram @nazi_k1979.'
+    }
+  }
+};
+</script>
+<script>
+(function () {
+  var state = { lang: 'ky', open: false, msgs: [{ from: 'bot', key: 'welcome' }] };
+  try { var saved = localStorage.getItem('lang'); if (saved && I18N[saved]) state.lang = saved; } catch (e) {}
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  var check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  var book = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4B26A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2.5zM8 7h7"/></svg>';
+
+  function match(txt) {
+    var x = txt.toLowerCase();
+    if (/баа|сом|канча|тариф|цен|стои|price|cost|how much|fee/.test(x)) return 'prices';
+    if (/програм|курс|ielts|toefl|business|бизнес|бала|дет|kid|program|course/.test(x)) return 'programs';
+    if (/деңгээл|деңгеел|уров|тест|акысыз|бесплат|level|free|test/.test(x)) return 'level';
+    if (/убакыт|график|качан|распис|время|онлайн|online|zoom|саат|time|schedule|when/.test(x)) return 'schedule';
+    if (/телефон|номер|байланыш|контакт|инста|whatsapp|ватсап|phone|contact|call/.test(x)) return 'contact';
+    if (/рахмат|спасиб|thank/.test(x)) return 'thanks';
+    if (/салам|привет|здрав|hello|^hi\b/.test(x)) return 'hello';
+    return 'other';
+  }
+
+  function render() {
+    var t = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = t.brand;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
+    document.querySelectorAll('[data-ph]').forEach(function (el) { el.placeholder = t[el.getAttribute('data-ph')]; });
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === state.lang;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.className = on ? 'lang on' : 'lang';
+    });
+    $('programs-list').innerHTML = t.programs.map(function (p) {
+      return '<article class="prog"><div class="ico">' + book + '</div><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p><p class="tag">' + esc(p[2]) + '</p></article>';
+    }).join('');
+    $('program-select').innerHTML = t.programs.map(function (p) { return '<option>' + esc(p[0]) + '</option>'; }).join('');
+    $('features-list').innerHTML = t.features.map(function (f, i) {
+      return '<div class="feat"><div class="num">0' + (i + 1) + '</div><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p></div>';
+    }).join('');
+    $('plans-list').innerHTML = t.plans.map(function (p, i) {
+      var gold = i === 1;
+      return '<div class="plan' + (gold ? ' gold' : '') + '"><div class="plan-head"><h3>' + esc(p[0]) + '</h3>' +
+        (gold ? '<span class="badge">' + esc(t.popular) + '</span>' : '') + '</div>' +
+        '<div class="price">1000 <span>' + esc(t.perMonth) + '</span></div><p class="desc">' + esc(p[1]) + '</p><ul>' +
+        p[2].map(function (it) { return '<li>' + check + '<span>' + esc(it) + '</span></li>'; }).join('') +
+        '</ul><a href="#contact" class="plan-btn">' + esc(t.subscribe) + '</a></div>';
+    }).join('');
+    renderChat();
+  }
+
+  function renderChat() {
+    var t = I18N[state.lang];
+    $('chat').hidden = !state.open;
+    $('chat-toggle').setAttribute('aria-label', state.open ? t.chatClose : t.chatOpen);
+    $('chat-close').setAttribute('aria-label', t.chatClose);
+    $('chat-send').setAttribute('aria-label', t.chatSend);
+    $('chat-input').setAttribute('aria-label', t.chatPh);
+    $('chat-quick').innerHTML = ['prices', 'programs', 'level', 'schedule', 'contact'].map(function (k) {
+      return '<button type="button" data-q="' + k + '">' + esc(t.quick[k]) + '</button>';
+    }).join('');
+    var box = $('chat-msgs');
+    box.innerHTML = state.msgs.map(function (m) {
+      var text = m.from === 'bot' ? t.bot[m.key] : (m.qkey ? t.quick[m.qkey] : m.text);
+      return '<div class="row ' + (m.from === 'bot' ? 'bot' : 'me') + '"><div class="bubble">' + esc(text) + '</div></div>';
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function push(me, key) { state.msgs.push(me, { from: 'bot', key: key }); renderChat(); }
+  function send() {
+    var inp = $('chat-input'); var v = inp.value.trim();
+    if (!v) return; inp.value = ''; push({ from: 'me', text: v }, match(v));
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lang]');
+    if (b) { state.lang = b.getAttribute('data-lang'); try { localStorage.setItem('lang', state.lang); } catch (x) {} render(); return; }
+    var q = e.target.closest('[data-q]');
+    if (q) { var k = q.getAttribute('data-q'); push({ from: 'me', qkey: k }, k); return; }
+    if (e.target.closest('#chat-toggle') || e.target.closest('#chat-close')) { state.open = !state.open; renderChat(); if (state.open) $('chat-input').focus(); return; }
+    if (e.target.closest('#chat-send')) send();
+  });
+  $('chat-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+  $('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = I18N[state.lang];
+    var name = this.elements.name.value.trim(), phone = this.elements.phone.value.trim(), prog = this.elements.program.value;
+    var msg = (state.lang === 'en' ? 'Hello! Request for a free lesson.' : state.lang === 'ru' ? 'Здравствуйте! Заявка на бесплатный урок.' : 'Саламатсызбы! Акысыз сабакка арыз.') +
+      '\n' + t.fName + ': ' + name + '\n' + t.phone + ': ' + phone + '\n' + t.fProgram + ': ' + prog;
+    window.open('https://wa.me/996556929223?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+  render();
+})();
+</script>
+</body>
+</html>
